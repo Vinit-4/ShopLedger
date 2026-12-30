@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: shop_ledger
+      MYSQL_USER: shop
+      MYSQL_PASSWORD: shop_local_password
+      MYSQL_ROOT_PASSWORD: root_local_password
+    ports: ["3306:3306"]
+    volumes: ["shop-ledger-data:/var/lib/mysql"]
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+volumes:
+  shop-ledger-data:
